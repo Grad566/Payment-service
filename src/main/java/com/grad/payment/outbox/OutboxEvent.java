@@ -2,12 +2,16 @@ package com.grad.payment.outbox;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.Id;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.Table;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 import java.time.Instant;
 import java.util.UUID;
@@ -29,10 +33,12 @@ public class OutboxEvent {
     @Column(name = "aggregate_id", nullable = false)
     private UUID aggregateId;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "event_type", nullable = false, length = 50)
-    private String eventType;
+    private OutboxEventType eventType;
 
-    @Column(name = "payload", nullable = false, columnDefinition = "jsonb")
+    @JdbcTypeCode(SqlTypes.JSON)
+    @Column(name = "payload", nullable = false)
     private String payload;
 
     @Column(name = "created_at", nullable = false)
@@ -41,14 +47,14 @@ public class OutboxEvent {
     @Column(name = "processed_at")
     private Instant processedAt;
 
-    private OutboxEvent(UUID id, UUID aggregateId, String eventType, String payload) {
+    private OutboxEvent(UUID id, UUID aggregateId, OutboxEventType eventType, String payload) {
         this.id = id;
         this.aggregateId = aggregateId;
         this.eventType = eventType;
         this.payload = payload;
     }
 
-    public static OutboxEvent of(UUID aggregateId, String eventType, String payload) {
+    public static OutboxEvent of(UUID aggregateId, OutboxEventType eventType, String payload) {
         return new OutboxEvent(UUID.randomUUID(), aggregateId, eventType, payload);
     }
 
