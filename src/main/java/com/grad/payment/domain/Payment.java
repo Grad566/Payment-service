@@ -57,7 +57,6 @@ public class Payment {
     /**
      * Создает платеж и сразу автоматически авторизует его, симулируя
      * синхронный ответ платежного шлюза. Статус CREATED никогда не сохраняется
-     * в БД — долговечными являются только AUTHORIZED (и последующие состояния).
      */
     public static Payment create(UUID idempotencyKey, Money amount) {
         Payment payment = new Payment(UUID.randomUUID(), idempotencyKey, amount, PaymentStatus.CREATED);

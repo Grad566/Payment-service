@@ -16,11 +16,7 @@ import org.hibernate.type.SqlTypes;
 import java.time.Instant;
 import java.util.UUID;
 
-/**
- * Запись транзакционного аутбокса. Намеренно не связана с Payment через
- * JPA-ассоциацию — фоновый poller вычитывает эти записи по условию
- * processedAt IS NULL, и ему не требуется загружать сам агрегат.
- */
+
 @Entity
 @Table(name = "outbox_events")
 @Getter
