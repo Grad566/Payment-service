@@ -24,3 +24,12 @@ spring:
 
   kafka:
     bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+
+app:
+  outbox:
+    topic: payment-events
+    poll-interval-ms: 5000
+    batch-size: 100
